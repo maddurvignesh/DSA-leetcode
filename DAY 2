@@ -111,3 +111,83 @@ class Solution {
         return water;
     }
 }
+
+128 Longest Consecutive sequence 
+Leetcode 128 
+Brute 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int longest = 0;
+        for(int i = 0; i < nums.length; i++) {
+            int current = nums[i];
+            int length = 1;
+
+            while(true){
+                boolean found = false;
+                for(int j = 0; j < nums.length; j++){
+                    if(nums[j] == current + 1){
+                        found = true;
+                        break;
+                    }
+                }
+                if(found){
+                    current++;
+                    length++;
+                } else {
+                    break;
+                }
+            }
+            longest = Math.max(longest, length);
+        }
+        return longest;
+    }
+}
+
+Better 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        Arrays.sort(nums);
+        int length = 1;
+        int longest = 1;
+
+        for(int i = 1; i < nums.length; i++) {
+            if(nums[i] == nums[ i - 1]){
+                continue;
+            }
+            if(nums[i] == nums[i - 1] + 1){
+                length++;
+            } else {
+                length = 1;
+            }
+            longest = Math.max(length, longest);
+        }
+        return longest;
+    }
+}
+
+Optimal 
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n = nums.length;
+        if(n == 0) return 0;
+        Set<Integer> set = new HashSet<>();
+        int longest = 1;
+        for(int i = 0; i < nums.length; i++) {
+            set.add(nums[i]);
+        } 
+        for(int it : set) {
+            if(!set.contains(it - 1)) {
+                int x = it;
+                int length = 1;
+
+                while(set.contains(x + 1)){
+                    x = x + 1;
+                    length++;
+                } 
+                longest = Math.max(longest, length);
+            }
+            
+        }
+        return longest;
+    }
+}
