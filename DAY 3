@@ -145,3 +145,19 @@ class Solution {
         return head;
     }
 }
+
+
+160. Intersection of Two Linked Lists
+
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode Modiji = headA;
+        ListNode RahulBhai = headB;
+
+        while(Modiji != RahulBhai){
+            Modiji = (Modiji == null) ? headB : Modiji.next;
+            RahulBhai = (RahulBhai == null) ?headA : RahulBhai.next;
+        }
+        return Modiji;
+    }
+}
