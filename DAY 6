@@ -87,3 +87,25 @@ class Solution {
 
     }
 }
+
+Consecutive 1's not allowed
+geeksforgeeks
+
+class Solution {
+    int countStrings(int n) {
+        if(n==0){
+            return 1;
+        }
+
+        if(n==1){
+            return 2;
+        }
+
+        if(n==2){
+            return 3;
+        }
+
+        return countStrings(n-1) + countStrings(n-2);
+
+    }
+}
