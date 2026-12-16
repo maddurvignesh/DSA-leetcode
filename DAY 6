@@ -155,3 +155,54 @@ class Solution {
         return tribonacci(n - 1) + tribonacci(n - 2) + tribonacci(n - 3);
     }
 }
+
+Friends Paring Problem 
+GFG
+class Solution {
+    public int countFriendsPairings(int n) {
+        // code here
+        if(n == 1) return 1;
+        if(n == 2) return 2;
+        
+        return countFriendsPairings(n - 1) + 
+                countFriendsPairings(n - 2) * ( n - 1);
+    }
+}
+
+
+
+Min Cost Climbing Stairs 
+Leetcode 746
+class Solution {
+    public int minCostClimbingStairs(int[] cost) {
+        int n = cost.length;
+        return Math.min(minCost(cost, n - 1), minCost(cost, n - 2));
+    }
+    private int minCost(int[]cost, int n) {
+        // base condition 
+        if (n < 0) return 0;
+        if(n == 0 || n == 1) return cost[n];
+        // logic / choice diagram 
+        return cost[n] + Math.min(minCost(cost, n - 1) , minCost(cost, n - 2));
+    }
+}
+
+
+House Robber 
+LeetCode 198 
+class Solution {
+    public int rob(int[] nums) {
+        return robFrom(nums, 0);
+    }
+    public int robFrom(int[] nums, int index) {
+        // base condition 
+        if(index >= nums.length){
+            return 0;
+        }
+        // logic diagram 
+        int pick = nums[index] + robFrom(nums, index + 2);
+        int notpick = robFrom(nums, index + 1);
+
+        return Math.max(pick, notpick);
+    }
+}
