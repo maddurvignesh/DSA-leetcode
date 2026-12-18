@@ -189,6 +189,8 @@ class Solution {
 
 543. Diameter of Binary Tree
 
+optimal solution
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -223,6 +225,51 @@ class Solution {
     }
 }
 
+Brute
+
+Brute
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+
+    public static int traversal(TreeNode root){
+        // base condition 
+        if(root == null){
+            return 0;
+        }
+        // logic 
+        int leftHeight = traversal(root.left);
+        int rightHeight = traversal(root.right);
+
+        int max = Math.max(leftHeight, rightHeight) + 1;
+        return max;
+    }
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        if(root == null){
+            return 0;
+        }
+        int dia1 = diameterOfBinaryTree(root.left);
+        int dia2 = diameterOfBinaryTree(root.right);
+        int dia3 = traversal(root.left) + traversal(root.right);
+        return Math.max(dia3, Math.max(dia1, dia2));
+    }
+}
+
+
 112.PathSum
 
 /**
@@ -252,4 +299,32 @@ class Solution {
         return hasPathSum(root.left, targetSum) ||
                 hasPathSum(root.right, targetSum);
     }
+}
+
+10 DFS of a graph
+
+DFS of Graph 
+class Solution {
+
+  public static void traversal(int node, ArrayList<ArrayList<Integer>> adj,
+                               boolean[] visited, ArrayList<Integer> ans) {
+
+    visited[node] = true;
+    ans.add(node);
+
+    for (int it : adj.get(node)) {
+      if (!visited[it]) {
+        traversal(it, adj, visited, ans);
+      }
+    }
+  }
+
+  public ArrayList<Integer> dfs(ArrayList<ArrayList<Integer>> adj) {
+    // code here
+    int n = adj.size();
+    boolean[] visited = new boolean[n];
+    ArrayList<Integer> ans = new ArrayList<>();
+    traversal(0, adj, visited, ans);
+    return ans;
+  }
 }
