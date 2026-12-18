@@ -12,8 +12,8 @@ Solutions are logged day-by-day in the `DAY 1` – `DAY 9` files. Most files con
 | :--- | :--- |
 | **Language** | Java |
 | **Daily files** | 9 (`DAY 1` … `DAY 9`) |
-| **Unique problems** | 48 LeetCode + GeeksforGeeks problems (49 entries — one GeeksforGeeks problem is duplicated in `DAY 6`, see Notes) |
-| **Solution snippets** | 57 (including brute / better / optimal variants of the same problem) |
+| **Unique problems** | 52 LeetCode + GeeksforGeeks problems (53 entries — one GeeksforGeeks problem is duplicated in `DAY 6`, see Notes) |
+| **Solution snippets** | 61 (including brute / better / optimal variants of the same problem) |
 | **Topics covered so far** | Arrays, Strings, Linked Lists, Stacks (incl. monotonic stack), Recursion & DP basics, Backtracking, Binary Trees, Graphs (DFS) |
 
 ## Topics by day
@@ -26,7 +26,7 @@ Solutions are logged day-by-day in the `DAY 1` – `DAY 9` files. Most files con
 | [DAY 4](./DAY%204) | Linked Lists (dummy node patterns) + Stacks (monotonic stack) | 8 |
 | [DAY 5](./DAY%205) | Stack applications — RPN, next greater element pattern | 2 |
 | [DAY 6](./DAY%206) | Recursion & DP basics — Fibonacci-pattern recurrences | 8 unique (9 entries) |
-| [DAY 7](./DAY%207) | Backtracking | 1 |
+| [DAY 7](./DAY%207) | Backtracking & recursion — subsets/combination sum, coin change, maze DFS | 5 |
 | [DAY 8](./DAY%208) | Binary Trees — traversals & DFS, Diameter | 7 LeetCode + 1 GeeksforGeeks |
 | [DAY 9](./DAY%209) | Graphs — DFS on adjacency matrix (connected components) | 1 |
 
@@ -119,11 +119,15 @@ Most solutions in this file are the naive recursive form of a recurrence (no mem
 
 Solution file: [DAY 6](./DAY%206)
 
-### DAY 7 — Backtracking
+### DAY 7 — Backtracking & Recursion
 
 | # | Problem | Pattern / Topic | Time | Space | Variants in file |
 | :---: | :--- | :--- | :---: | :---: | :--- |
 | 78 | [Subsets](https://leetcode.com/problems/subsets/) | Backtracking / Recursion | `O(n · 2^n)` | `O(n)` (+ output) | — |
+| 90 | [Subsets II](https://leetcode.com/problems/subsets-ii/) | Sorting + Backtracking (skip duplicates) | `O(n · 2^n)` | `O(n)` (+ output) | Sorts first, skips same-level duplicates |
+| 322 | [Coin Change](https://leetcode.com/problems/coin-change/) | Recursion (unbounded choices, no memo) | Exponential | `O(amount)` | Labelled "TLE approach recursion" in file — no DP/memoised variant yet |
+| 39 | [Combination Sum](https://leetcode.com/problems/combination-sum/) | Backtracking (pick same index / skip to next) | Exponential | `O(target)` | Pick reuses the same index (unlimited copies) |
+| — | Rat in a Maze (GeeksforGeeks-style, boolean variant) | DFS / Recursion (right & down only) | Exponential | `O(n + m)` | Simplified True/False reachability, not the GFG all-paths version; `1` = blocked cell, standalone `Main` with example maze |
 
 Solution file: [DAY 7](./DAY%207)
 
@@ -174,7 +178,7 @@ DSA-leetcode/
 ├── DAY 4    # Linked Lists & Stacks
 ├── DAY 5    # Stack applications
 ├── DAY 6    # Recursion & DP basics
-├── DAY 7    # Backtracking
+├── DAY 7    # Backtracking & Recursion
 ├── DAY 8    # Binary Trees & Graphs
 └── DAY 9    # Graphs (DFS)
 ```
@@ -187,6 +191,7 @@ DSA-leetcode/
 
 - **DAY 1 labelling:** the "73 Sort colours" entry uses `sortColors` on values 0/1/2, which is LeetCode 75 (Sort Colors). LeetCode 73 is Set Matrix Zeroes.
 - **DAY 6 duplicates:** Climbing Stairs' iterative solution is pasted twice, and "Consecutive 1's not allowed" / "Binary String without consecutive 1's" are the same GeeksforGeeks recurrence (`countStrings(n) = countStrings(n-1) + countStrings(n-2)`) listed under two names.
+- **DAY 7:** Coin Change (322) is the naive recursion labelled "TLE approach" in the file (no memoisation/DP yet). Rat in a Maze is a simplified boolean variant — right/down moves only, returns whether the end is reachable — not GeeksforGeeks' all-paths version.
 - **DAY 9** contains only code with no problem heading; it is LeetCode 547 (Number of Provinces).
 - Brute-force variants are kept in the files where they were written (e.g. Product Except Self, Longest Consecutive Sequence, Diameter of Binary Tree) — the tables above report the best variant present.
 
