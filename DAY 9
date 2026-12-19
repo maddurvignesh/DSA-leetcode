@@ -25,3 +25,174 @@ class Solution {
         }
     }
 }
+
+
+Converting Graph in adjacency list
+class Solution {
+
+    public static void dfs(List<Integer>[] adj, boolean[] visited, int index) {
+        visited[index] = true;
+        for (int adjacentNode : adj[index]) {
+            if (!visited[adjacentNode]) {
+                dfs(adj, visited, adjacentNode);
+            }
+        }
+    }
+
+    public int findCircleNum(int[][] isConnected) {
+        int V = isConnected.length;
+        List<Integer>[] adj = new ArrayList[V];
+
+        for (int i = 0; i < V; i++) {
+            adj[i] = new ArrayList<>();
+        }
+        // convert the matrix in list   
+        for (int i = 0; i < V; i++) {
+            for (int j = 0; j < V; j++) {
+                if (isConnected[i][j] == 1 && i != j) {
+                    adj[i].add(j);
+                }
+            }
+        }
+        boolean[] visited = new boolean[V];
+        int count = 0;
+        for (int i = 0; i < V; i++) {
+            if (!visited[i]) {
+                count++;
+                dfs(adj, visited, i);
+            }
+        }
+
+        return count;
+    }
+}
+
+Question - 3
+Number of Islands 
+LeetCode - 200 
+class Solution {
+
+    private int rows, cols;
+
+    public void dfs(char[][] grid, int i, int j) {
+        // base condition 
+        if(i < 0 || j < 0 || i >= rows || j >= cols || grid[i][j] != '1'){
+            return;
+        }
+        // logic 
+        grid[i][j] = '*';
+        dfs(grid, i - 1, j);
+        dfs(grid, i + 1, j);
+        dfs(grid, i, j - 1);
+        dfs(grid, i, j + 1);
+    }
+
+    public int numIslands(char[][] grid) {
+        rows = grid.length;
+        cols = grid[0].length;
+
+        int islands = 0;
+        for(int i = 0; i < rows; i++) {
+            for(int j = 0; j < cols; j++) {
+                if(grid[i][j] == '1'){
+                    dfs(grid, i, j);
+                    islands++;
+                }
+            }
+        } 
+        return islands;
+    }
+}
+
+Question - 4
+Detect cycle in an undirected graph 
+DFS
+import java.util.*;
+
+class Solution {
+
+    public boolean dfs(int node, int parent, int[] visited,
+                       ArrayList<ArrayList<Integer>> adj) {
+
+        visited[node] = 1;
+
+        for (int adjacentNode : adj.get(node)) {
+
+            if (visited[adjacentNode] == 0) {
+
+                if (dfs(adjacentNode, node, visited, adj))
+                    return true;
+
+            } else if (adjacentNode != parent) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean isCycle(ArrayList<ArrayList<Integer>> adj) {
+
+        int V = adj.size();
+
+        int[] visited = new int[V];
+
+        for (int i = 0; i < V; i++) {
+
+            if (visited[i] == 0) {
+
+                if (dfs(i, -1, visited, adj))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+}
+
+BFS 
+class Solution {
+    
+    public boolean check(int src, int V, ArrayList<ArrayList<Integer>> adj, boolean[] visited) {
+        Queue<int[]> q = new LinkedList<>();
+        visited[src] = true;
+        q.add(new int[]{src, -1});
+        
+        while(!q.isEmpty()) {
+            int[] pair = q.poll();
+            int node = pair[0];
+            int parent = pair[1];
+        
+        for(int adjacentNode : adj.get(node)) {
+            if(!visited[adjacentNode]) {
+                visited[adjacentNode] = true;
+                q.add(new int[]{adjacentNode, node});
+            } else if (adjacentNode != parent) {
+                return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean isCycle(int V, int[][] edges) {
+        // Code here
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+        for(int i = 0; i < V; i++) {
+            adj.add(new ArrayList<>());
+        }
+        for(int[] e : edges) {
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+        }
+        boolean[] visited = new boolean[V];
+        for(int i = 0; i < V; i++) {
+            if(!visited[i]) {
+                if(check(i, V, adj, visited))
+                return true;
+            }
+        }
+        return false;
+    }
+}
